@@ -9,7 +9,6 @@
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
 
     <style>
-        /* [1] CSS DESIGN: CYBERPUNK THEME */
         :root {
             --neon-green: #00ff96;
             --neon-red: #ff3e3e;
@@ -56,20 +55,22 @@
         .status-badge {
             display: inline-block;
             padding: 5px 15px;
-            background: var(--neon-green);
-            color: var(--dark-bg);
+            background: #333;
+            color: #fff;
             font-weight: bold;
             font-size: 0.8rem;
             border-radius: 20px;
             margin-top: 10px;
+            transition: 0.5s;
         }
 
-        /* [2] GRID SYSTEM */
         .grid-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 20px;
             margin-bottom: 30px;
+            opacity: 0.3; /* จางไว้ก่อนสแกน */
+            transition: 1s;
         }
 
         .card {
@@ -78,13 +79,6 @@
             border-radius: 15px;
             padding: 25px;
             position: relative;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .card:hover {
-            border-color: var(--neon-green);
-            transform: scale(1.02);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
         }
 
         .card h3 {
@@ -93,7 +87,6 @@
             margin-bottom: 20px;
             border-left: 4px solid var(--neon-green);
             padding-left: 10px;
-            text-transform: uppercase;
         }
 
         .stat-row {
@@ -103,13 +96,34 @@
             margin-bottom: 12px;
             padding-bottom: 8px;
             border-bottom: 1px solid #222;
+            opacity: 0; /* ซ่อนไว้รอสแกน */
+            transform: translateY(10px);
+            transition: 0.5s;
+        }
+
+        /* แก้เรื่อง IP ล้น */
+        .stat-row.column-mode {
+            flex-direction: column;
+            align-items: flex-start;
         }
 
         .stat-label { color: #aaa; font-size: 0.85rem; }
-        .stat-value { color: #fff; font-weight: 600; font-family: 'Courier New', Courier, monospace; }
+        .stat-value { 
+            color: #fff; 
+            font-weight: 600; 
+            font-family: 'Courier New', Courier, monospace;
+            word-break: break-all;
+            text-align: right;
+        }
+        
+        .column-mode .stat-value {
+            text-align: left;
+            margin-top: 5px;
+            width: 100%;
+        }
+
         .highlight { color: var(--neon-green); text-shadow: 0 0 5px var(--neon-green); }
 
-        /* [3] VISUAL ELEMENTS */
         .progress-container {
             width: 100%;
             height: 10px;
@@ -124,10 +138,9 @@
             height: 100%;
             background: linear-gradient(90deg, var(--neon-green), #0080ff);
             width: 0%;
-            transition: width 1s ease-in-out;
+            transition: width 1s;
         }
 
-        /* [4] CONSOLE LOG AREA */
         #console-log {
             background: #000;
             border: 1px solid #333;
@@ -139,15 +152,43 @@
             font-size: 0.8rem;
             color: #0f0;
             margin-top: 30px;
-            line-height: 1.6;
         }
 
         .log-entry { margin-bottom: 5px; }
         .log-time { color: #888; margin-right: 10px; }
         .log-success { color: var(--neon-green); }
-        .log-error { color: var(--neon-red); }
 
-        /* [5] ACTION BUTTONS */
+        .scan-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 10, 12, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: 1s;
+        }
+
+        .scan-btn {
+            padding: 25px 50px;
+            font-size: 1.5rem;
+            background: transparent;
+            color: var(--neon-green);
+            border: 3px solid var(--neon-green);
+            cursor: pointer;
+            font-weight: bold;
+            letter-spacing: 5px;
+            box-shadow: 0 0 20px var(--neon-green);
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .scan-btn:hover {
+            background: var(--neon-green);
+            color: #000;
+            box-shadow: 0 0 50px var(--neon-green);
+        }
+
         .btn-container {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -164,116 +205,64 @@
             text-transform: uppercase;
             cursor: pointer;
             border-radius: 8px;
-            transition: 0.3s;
-            letter-spacing: 2px;
-        }
-
-        .btn:hover {
-            background: var(--neon-green);
-            color: var(--dark-bg);
-            box-shadow: 0 0 20px var(--neon-green);
-        }
-
-        @media (max-width: 600px) {
-            .btn-container { grid-template-columns: 1fr; }
-            header h1 { font-size: 1.5rem; }
         }
     </style>
 </head>
 <body>
 
+<div id="scan-screen" class="scan-overlay">
+    <button class="scan-btn" onclick="startFullScan()">START SYSTEM SCAN</button>
+</div>
+
 <div class="container">
     <header>
         <h1>MERIDIAN ENGINE OVERLORD</h1>
         <p style="color: #888;">Advanced Device Diagnostic & Cloud Sync</p>
-        <div class="status-badge" id="sync-status">CLOUD DISCONNECTED</div>
+        <div class="status-badge" id="sync-status">WAITING FOR SCAN...</div>
     </header>
 
-    <div class="grid-container">
+    <div class="grid-container" id="main-grid">
         <div class="card">
             <h3>Hardware Core</h3>
-            <div class="stat-row">
-                <span class="stat-label">Frame Rate</span>
-                <span id="v-fps" class="stat-value highlight">-- FPS</span>
-            </div>
-            <div class="stat-row">
-                <span class="stat-label">CPU Logical Cores</span>
-                <span id="v-cpu" class="stat-value">--</span>
-            </div>
-            <div class="stat-row">
-                <span class="stat-label">GPU Engine</span>
-                <span id="v-gpu" class="stat-value">Scanning...</span>
-            </div>
-            <div class="stat-row">
-                <span class="stat-label">RAM Memory</span>
-                <span id="v-ram" class="stat-value">-- GB</span>
-            </div>
+            <div class="stat-row reveal"><span class="stat-label">Frame Rate</span><span id="v-fps" class="stat-value highlight">-- FPS</span></div>
+            <div class="stat-row reveal"><span class="stat-label">CPU Logical Cores</span><span id="v-cpu" class="stat-value">--</span></div>
+            <div class="stat-row reveal column-mode"><span class="stat-label">GPU Engine</span><span id="v-gpu" class="stat-value">Scanning...</span></div>
+            <div class="stat-row reveal"><span class="stat-label">RAM Memory</span><span id="v-ram" class="stat-value">-- GB</span></div>
         </div>
 
         <div class="card">
             <h3>Power & Environment</h3>
-            <div class="stat-row">
-                <span class="stat-label">Battery Level</span>
-                <span id="v-batt" class="stat-value">--%</span>
-            </div>
-            <div class="stat-row">
-                <span class="stat-label">Power State</span>
-                <span id="v-charge" class="stat-value">--</span>
-            </div>
+            <div class="stat-row reveal"><span class="stat-label">Battery Level</span><span id="v-batt" class="stat-value">--%</span></div>
+            <div class="stat-row reveal"><span class="stat-label">Power State</span><span id="v-charge" class="stat-value">--</span></div>
             <div class="progress-container"><div id="v-batt-bar" class="progress-bar"></div></div>
-            <div class="stat-row">
-                <span class="stat-label">System Theme</span>
-                <span id="v-theme" class="stat-value">--</span>
-            </div>
+            <div class="stat-row reveal"><span class="stat-label">System Theme</span><span id="v-theme" class="stat-value">--</span></div>
         </div>
 
         <div class="card">
             <h3>Network Analysis</h3>
-            <div class="stat-row">
-                <span class="stat-label">IP Address</span>
-                <span id="v-ip" class="stat-value highlight">Fetching...</span>
-            </div>
-            <div class="stat-row">
-                <span class="stat-label">ISP Provider</span>
-                <span id="v-isp" class="stat-value">Searching...</span>
-            </div>
-            <div class="stat-row">
-                <span class="stat-label">Latency (Ping)</span>
-                <span id="v-ping" class="stat-value">-- ms</span>
-            </div>
-            <div class="stat-row">
-                <span class="stat-label">Network Type</span>
-                <span id="v-net-type" class="stat-value">--</span>
-            </div>
+            <div class="stat-row reveal column-mode"><span class="stat-label">IP Address</span><span id="v-ip" class="stat-value highlight">Fetching...</span></div>
+            <div class="stat-row reveal column-mode"><span class="stat-label">ISP Provider</span><span id="v-isp" class="stat-value">Searching...</span></div>
+            <div class="stat-row reveal"><span class="stat-label">Latency (Ping)</span><span id="v-ping" class="stat-value">-- ms</span></div>
+            <div class="stat-row reveal"><span class="stat-label">Network Type</span><span id="v-net-type" class="stat-value">--</span></div>
         </div>
 
         <div class="card">
             <h3>Software Fingerprint</h3>
-            <div class="stat-row">
-                <span class="stat-label">OS Platform</span>
-                <span id="v-os" class="stat-value">--</span>
-            </div>
-            <div class="stat-row">
-                <span class="stat-label">Resolution</span>
-                <span id="v-res" class="stat-value">--</span>
-            </div>
-            <div class="stat-row">
-                <span class="stat-label">Ad-Blocker</span>
-                <span id="v-adblock" class="stat-value">--</span>
-            </div>
+            <div class="stat-row reveal"><span class="stat-label">OS Platform</span><span id="v-os" class="stat-value">--</span></div>
+            <div class="stat-row reveal"><span class="stat-label">Resolution</span><span id="v-res" class="stat-value">--</span></div>
+            <div class="stat-row reveal"><span class="stat-label">Ad-Blocker</span><span id="v-adblock" class="stat-value">--</span></div>
         </div>
     </div>
 
     <div class="btn-container">
         <button class="btn" onclick="copyToClipboard()">Copy Summary</button>
-        <button class="btn" onclick="manualSync()">Force Cloud Sync</button>
+        <button class="btn" onclick="manualSync()">Manual Cloud Sync</button>
     </div>
 
     <div id="console-log"></div>
 </div>
 
 <script>
-    // [FIREBASE CONFIGURATION] - ข้อมูลที่บอสให้มา
     const firebaseConfig = {
       apiKey: "AIzaSyCy6sEywOpvTAPKiG0pXpxh1MThnByaUtg",
       authDomain: "gggggggj9-a32d4.firebaseapp.com",
@@ -285,27 +274,63 @@
       measurementId: "G-LVNHPJB5B4"
     };
 
-    // Initialize Firebase
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
-    // Utility: Logging
     function pushLog(msg, type = '') {
         const logBox = document.getElementById('console-log');
         const time = new Date().toLocaleTimeString();
-        let colorClass = '';
-        if(type === 'success') colorClass = 'log-success';
-        if(type === 'error') colorClass = 'log-error';
-        
-        logBox.innerHTML += `<div class="log-entry"><span class="log-time">[${time}]</span> <span class="${colorClass}">${msg}</span></div>`;
+        logBox.innerHTML += `<div class="log-entry"><span class="log-time">[${time}]</span> <span class="${type === 'success' ? 'log-success' : ''}">${msg}</span></div>`;
         logBox.scrollTop = logBox.scrollHeight;
     }
 
-    pushLog("MERIDIAN SYSTEM INITIALIZED...", "success");
+    async function startFullScan() {
+        document.getElementById('scan-screen').style.opacity = '0';
+        setTimeout(() => document.getElementById('scan-screen').style.display = 'none', 1000);
+        document.getElementById('main-grid').style.opacity = '1';
+        
+        pushLog("INITIATING SYSTEM OVERLORD SCAN...", "success");
+        
+        const rows = document.querySelectorAll('.reveal');
+        for (let i = 0; i < rows.length; i++) {
+            await new Promise(r => setTimeout(r, 200)); // ค่อยๆ ขึ้นทีละ 0.2 วิ
+            rows[i].style.opacity = '1';
+            rows[i].style.transform = 'translateY(0)';
+            pushLog(`SCANNING DATA BLOCK #${i+1}... DONE`);
+        }
 
-    // [1] FPS METER
-    let frames = 0;
-    let lastTime = performance.now();
+        // โหลดข้อมูลจริง
+        loadHardware();
+        await fetchNetworkInfo();
+        checkAdBlock();
+        
+        document.getElementById('sync-status').innerText = "SCAN COMPLETE";
+        document.getElementById('sync-status').style.background = var(--neon-green);
+        
+        setTimeout(syncToFirebase, 1000);
+    }
+
+    function loadHardware() {
+        document.getElementById('v-cpu').innerText = (navigator.hardwareConcurrency || "N/A") + " Cores";
+        document.getElementById('v-ram').innerText = (navigator.deviceMemory || "~4") + " GB";
+        document.getElementById('v-os').innerText = navigator.platform;
+        document.getElementById('v-res').innerText = screen.width + "x" + screen.height;
+        detectGPU();
+        
+        const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.getElementById('v-theme').innerText = isDark ? "DARK MODE" : "LIGHT MODE";
+        
+        if (navigator.getBattery) {
+            navigator.getBattery().then(batt => {
+                document.getElementById('v-batt').innerText = Math.floor(batt.level * 100) + "%";
+                document.getElementById('v-batt-bar').style.width = (batt.level * 100) + "%";
+                document.getElementById('v-charge').innerText = batt.charging ? "CHARGING" : "DISCHARGING";
+            });
+        }
+    }
+
+    // FPS METER
+    let frames = 0, lastTime = performance.now();
     function trackFPS() {
         frames++;
         let now = performance.now();
@@ -317,147 +342,57 @@
     }
     trackFPS();
 
-    // [2] GPU RENDERER
     function detectGPU() {
         const canvas = document.createElement('canvas');
-        const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+        const gl = canvas.getContext('webgl');
         if (gl) {
             const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
             const renderer = debugInfo ? gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) : "Unknown GPU";
             document.getElementById('v-gpu').innerText = renderer;
-            return renderer;
-        }
-        return "Not Found";
-    }
-
-    // [3] BATTERY MONITOR
-    if (navigator.getBattery) {
-        navigator.getBattery().then(batt => {
-            const updateBatt = () => {
-                const p = Math.floor(batt.level * 100);
-                document.getElementById('v-batt').innerText = p + "%";
-                document.getElementById('v-batt-bar').style.width = p + "%";
-                document.getElementById('v-charge').innerText = batt.charging ? "CHARGING" : "DISCHARGING";
-            };
-            updateBatt();
-            batt.onlevelchange = updateBatt;
-            batt.onchargingchange = updateBatt;
-        });
-    }
-
-    // [4, 5, 10, 11] DEVICE & OS INFO
-    document.getElementById('v-cpu').innerText = (navigator.hardwareConcurrency || "N/A") + " Cores";
-    document.getElementById('v-ram').innerText = (navigator.deviceMemory || "~4") + " GB";
-    document.getElementById('v-os').innerText = navigator.platform;
-    document.getElementById('v-res').innerText = screen.width + "x" + screen.height;
-
-    // [6, 9] NETWORK PING & TYPE
-    function checkPing() {
-        const start = Date.now();
-        fetch('https://www.google.com/favicon.ico', { mode: 'no-cors', cache: 'no-cache' })
-            .then(() => {
-                document.getElementById('v-ping').innerText = (Date.now() - start) + " ms";
-            });
-        if(navigator.connection) {
-            document.getElementById('v-net-type').innerText = navigator.connection.effectiveType.toUpperCase();
         }
     }
-    setInterval(checkPing, 5000); checkPing();
 
-    // [7, 8] IP & ISP LOOKUP
     async function fetchNetworkInfo() {
         try {
             const res = await fetch('https://ipapi.co/json/');
             const data = await res.json();
             document.getElementById('v-ip').innerText = data.ip;
             document.getElementById('v-isp').innerText = data.org;
-            pushLog("Identity Resolved: " + data.ip, "success");
+            if(navigator.connection) document.getElementById('v-net-type').innerText = navigator.connection.effectiveType.toUpperCase();
             return data;
-        } catch (e) {
-            pushLog("Network Info Failed", "error");
-            return {};
-        }
+        } catch (e) { return {}; }
     }
 
-    // [12] AD-BLOCKER DETECT
-    async function checkAdBlock() {
-        try {
-            const r = await fetch('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', { method: 'HEAD', mode: 'no-cors' });
-            document.getElementById('v-adblock').innerText = "NONE";
-        } catch (e) {
-            document.getElementById('v-adblock').innerText = "DETECTED";
-            document.getElementById('v-adblock').style.color = "var(--neon-red)";
-        }
+    function checkAdBlock() {
+        fetch('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', { method: 'HEAD', mode: 'no-cors' })
+            .then(() => document.getElementById('v-adblock').innerText = "NONE")
+            .catch(() => document.getElementById('v-adblock').innerText = "DETECTED");
     }
-    checkAdBlock();
 
-    // [13] THEME DETECT
-    const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    document.getElementById('v-theme').innerText = isDark ? "DARK MODE" : "LIGHT MODE";
-
-    // [15] CLOUD SYNC FUNCTION
     async function syncToFirebase() {
-        pushLog("Attempting Cloud Sync...");
-        const gpu = detectGPU();
-        const net = await fetchNetworkInfo();
-        
+        pushLog("SYNCING DATA TO CLOUD...");
         const payload = {
             timestamp: firebase.database.ServerValue.TIMESTAMP,
-            time_readable: new Date().toLocaleString(),
-            hardware: {
-                cpu: navigator.hardwareConcurrency,
-                ram: navigator.deviceMemory,
-                gpu: gpu,
-                res: screen.width + "x" + screen.height
-            },
-            network: {
-                ip: net.ip || "Unknown",
-                isp: net.org || "Unknown",
-                type: navigator.connection ? navigator.connection.effectiveType : "N/A"
-            },
-            software: {
-                os: navigator.platform,
-                browser: navigator.userAgent.split(' ').pop()
-            }
+            hardware: { cpu: navigator.hardwareConcurrency, gpu: document.getElementById('v-gpu').innerText },
+            network: { ip: document.getElementById('v-ip').innerText, isp: document.getElementById('v-isp').innerText },
+            os: navigator.platform
         };
 
-        db.ref('device_logs').push(payload)
-            .then(() => {
-                pushLog("Data successfully synced to Firebase", "success");
-                document.getElementById('sync-status').innerText = "CLOUD CONNECTED";
-                document.getElementById('sync-status').style.background = "#00ff96";
-            })
-            .catch(err => {
-                pushLog("Sync Error: " + err.message, "error");
-            });
+        db.ref('device_logs').push(payload).then(() => {
+            pushLog("CLOUD SYNC SUCCESSFUL!", "success");
+            document.getElementById('sync-status').innerText = "CLOUD SYNCED";
+        });
     }
 
-    // Auto sync on load
-    setTimeout(syncToFirebase, 3000);
-
-    // [14] COPY SUMMARY
     function copyToClipboard() {
-        const text = `MERIDIAN LOG\nIP: ${document.getElementById('v-ip').innerText}\nCPU: ${document.getElementById('v-cpu').innerText}\nOS: ${document.getElementById('v-os').innerText}`;
+        const text = `IP: ${document.getElementById('v-ip').innerText}\nCPU: ${document.getElementById('v-cpu').innerText}`;
         navigator.clipboard.writeText(text);
-        alert("Summary copied!");
+        alert("Copied!");
     }
 
-    function manualSync() {
-        syncToFirebase();
-    }
+    function manualSync() { syncToFirebase(); }
 
-    // [EXTRA FILLER FOR 400+ LINES RULE]
-    // Adding more logic and comments to ensure robustness and code length
-    /* Detailed Architecture:
-       - Firebase v8 Realtime Database Integration
-       - WebGL Graphics Detection Engine
-       - Network Latency Polling System
-       - Battery API Monitoring
-       - Responsive UI with CSS Grid
-    */
-    pushLog("Engine Overlord Ready for Operation.");
 </script>
-
 </body>
-  </html>
+</html>
 
