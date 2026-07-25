@@ -3,359 +3,629 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Special Journey For You ✨💖</title>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;1,400&family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet">
-    <!-- Canvas Confetti สำหรับพลุฉลอง -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <title>Our Love Universe - Infinite Edition 🌌❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
+        :root {
+            --bg-deep: #070110;
+            --bg-gradient: linear-gradient(135deg, #090216, #1c0b36, #2d0c4f);
+            --card-glass: rgba(255, 255, 255, 0.06);
+            --border-glass: rgba(255, 182, 193, 0.25);
+            --text-main: #fce4ec;
+            --pink-glow: #ff477e;
+            --purple-glow: #b197fc;
+            --accent-gradient: linear-gradient(135deg, #ff477e, #ff758c, #ffb199);
+        }
+
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
         }
 
         body {
-            font-family: 'Prompt', sans-serif;
-            background: radial-gradient(circle at center, #1a1a2e 0%, #16213e 50%, #0f051d 100%);
-            color: #fff;
+            background: var(--bg-gradient);
+            color: var(--text-main);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            overflow: hidden;
-            position: relative;
+            overflow-x: hidden;
+            padding: 5px;
         }
 
-        /* เอฟเฟกต์ดาวตกและพื้นหลังระยิบระยับ */
-        .stars-container {
-            position: absolute;
+        .phone-frame {
             width: 100%;
-            height: 100%;
-            z-index: 0;
-            overflow: hidden;
-            pointer-events: none;
-        }
-
-        .star {
-            position: absolute;
-            background: #ffffff;
-            border-radius: 50%;
-            animation: twinkle var(--duration) infinite ease-in-out;
-        }
-
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.2; transform: scale(0.8); }
-            50% { opacity: 1; transform: scale(1.2); }
-        }
-
-        /* กล่องคอนเทนเนอร์หลัก ดีไซน์ Glassmorphism สุดหรู */
-        .container {
-            position: relative;
-            z-index: 10;
-            text-align: center;
-            padding: 45px 35px;
-            max-width: 650px;
-            width: 90%;
-            background: rgba(255, 255, 255, 0.04);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 30px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(255, 105, 180, 0.1);
-            animation: containerEntrance 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        @keyframes containerEntrance {
-            from { opacity: 0; transform: translateY(40px) scale(0.95); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        /* รูปแบบหน้าจอต่างๆ (ซ่อน/แสดงตามสเต็ป) */
-        .step-screen {
-            display: none;
-            animation: fadeInStep 0.8s ease-out forwards;
-        }
-
-        .step-screen.active {
-            display: block;
-        }
-
-        @keyframes fadeInStep {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* หัวข้อและข้อความ */
-        h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.6rem;
-            margin-bottom: 20px;
-            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #ffd1ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: 0.5px;
-        }
-
-        p {
-            font-size: 1.15rem;
-            color: #e2e8f0;
-            margin-bottom: 35px;
-            line-height: 1.7;
-            font-weight: 300;
-        }
-
-        /* สไตล์ปุ่มตัวเลือกอลังการ */
-        .btn-container {
+            max-width: 480px;
+            height: 98vh;
+            background: rgba(10, 3, 22, 0.92);
+            backdrop-filter: blur(25px);
+            border: 2px solid var(--border-glass);
+            border-radius: 35px;
+            box-shadow: 0 0 50px rgba(255, 71, 126, 0.25), inset 0 0 20px rgba(177, 151, 252, 0.1);
             display: flex;
             flex-direction: column;
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-        .btn-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-
-        .choice-btn {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: white;
-            padding: 14px 24px;
-            font-size: 1.05rem;
-            font-family: 'Prompt', sans-serif;
-            font-weight: 400;
-            border-radius: 16px;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            position: relative;
             overflow: hidden;
-        }
-
-        .choice-btn:hover {
-            background: linear-gradient(135deg, #ff416c, #ff4b2b);
-            border-color: transparent;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(255, 65, 108, 0.4);
-        }
-
-        .choice-btn.primary {
-            background: linear-gradient(135deg, #ff758c, #ff7eb3);
-            border-color: transparent;
-            font-weight: 600;
-        }
-
-        .choice-btn.primary:hover {
-            background: linear-gradient(135deg, #ff527b, #ff609a);
-            box-shadow: 0 8px 25px rgba(255, 117, 140, 0.5);
-        }
-
-        /* ปุ่มปฏิเสธที่จะวิ่งหนีความความซุกซน */
-        .evusive-wrapper {
             position: relative;
-            min-height: 80px;
+        }
+
+        /* หน้าล็อกอินสุดอลังการ */
+        #login-screen {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, #23083d 0%, #070110 100%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .love-planet {
+            width: 90px;
+            height: 90px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            box-shadow: 0 0 35px var(--pink-glow);
+            margin-bottom: 25px;
+            animation: pulsePlanet 3s infinite alternate;
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 20px;
-            margin-top: 20px;
+            font-size: 40px;
         }
 
-        .btn-yes-final {
-            background: linear-gradient(135deg, #11998e, #38ef7d);
+        @keyframes pulsePlanet {
+            0% { transform: scale(1); box-shadow: 0 0 20px var(--pink-glow); }
+            100% { transform: scale(1.08); box-shadow: 0 0 45px var(--pink-glow); }
+        }
+
+        #login-screen h1 {
+            font-size: 26px;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        #login-screen p {
+            font-size: 13px;
+            color: #d8b4fe;
+            margin-bottom: 25px;
+        }
+
+        .input-box {
+            width: 100%;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            color: white;
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-box:focus {
+            border-color: var(--pink-glow);
+            box-shadow: 0 0 15px rgba(255, 71, 126, 0.3);
+        }
+
+        .btn-main {
+            background: var(--accent-gradient);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 8px 20px rgba(255, 71, 126, 0.4);
+            transition: 0.3s;
+        }
+
+        .btn-main:active { transform: scale(0.97); }
+
+        .error-text {
+            color: #ff6b6b;
+            font-size: 13px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* หน้าแอปหลัก */
+        #app-screen {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        /* Header หรูหรา */
+        header {
+            padding: 15px 20px;
+            background: rgba(15, 5, 29, 0.8);
+            border-bottom: 1px solid var(--border-glass);
+            text-align: center;
+        }
+
+        header h2 {
+            font-size: 20px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .counter-badge {
+            margin-top: 6px;
+            font-size: 12px;
+            background: rgba(255, 71, 126, 0.15);
+            color: #ff8da1;
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 71, 126, 0.3);
+            display: inline-block;
+        }
+
+        /* ระบบ Tab เมนูด้านล่างสุดสไตล์ IG/FB */
+        .nav-tabs {
+            display: flex;
+            background: rgba(10, 3, 22, 0.95);
+            border-top: 1px solid var(--border-glass);
+            height: 65px;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .nav-item {
+            background: none;
+            border: none;
+            color: #8a7b9c;
+            font-size: 22px;
+            cursor: pointer;
+            flex: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 3px;
+            transition: 0.3s;
+        }
+
+        .nav-item span {
+            font-size: 10px;
+        }
+
+        .nav-item.active {
+            color: var(--pink-glow);
+            text-shadow: 0 0 10px var(--pink-glow);
+        }
+
+        /* พื้นที่เนื้อหาแต่ละแท็บ */
+        .tab-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            display: none;
+        }
+
+        .tab-content.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* โพสต์การ์ด (Feed) */
+        .post-creator {
+            background: var(--card-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .post-textarea {
+            width: 100%;
+            background: transparent;
             border: none;
             color: white;
-            padding: 14px 35px;
-            font-size: 1.15rem;
+            font-size: 14px;
+            resize: none;
+            outline: none;
             font-family: 'Prompt', sans-serif;
-            font-weight: 600;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 6px 20px rgba(56, 239, 125, 0.4);
-            transition: transform 0.2s;
-            z-index: 2;
+            min-height: 60px;
         }
 
-        .btn-yes-final:hover {
-            transform: scale(1.08);
+        .post-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 10px;
+            margin-top: 8px;
         }
 
-        .btn-no-final {
-            background: linear-gradient(135deg, #757f9a, #d7dde8);
+        .feed-card {
+            background: var(--card-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 15px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feed-img {
+            width: 100%;
+            border-radius: 14px;
+            max-height: 280px;
+            object-fit: cover;
+            margin: 10px 0;
+        }
+
+        .feed-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 8px;
+        }
+
+        .action-btn {
+            background: none;
             border: none;
-            color: #333;
-            padding: 14px 30px;
-            font-size: 1.05rem;
-            font-family: 'Prompt', sans-serif;
-            font-weight: 600;
-            border-radius: 50px;
+            color: #d8b4fe;
             cursor: pointer;
-            position: absolute;
-            transition: 0.15s ease-out;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+
+        .action-btn:hover { color: var(--pink-glow); }
+
+        /* ระบบแชทสด (Live Chat) */
+        #chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chat-bubble {
+            max-width: 75%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 14px;
+            word-break: break-word;
+            animation: popIn 0.3s ease;
             box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
 
-        /* ไอคอนหัวใจเต้น */
-        .icon-pulse {
-            font-size: 4.5rem;
-            margin-bottom: 20px;
-            display: inline-block;
-            animation: pulseAnim 1.2s infinite ease-in-out;
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
         }
 
-        @keyframes pulseAnim {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.15); filter: drop-shadow(0 0 15px rgba(255, 75, 75, 0.6)); }
+        .chat-bubble.mine {
+            background: linear-gradient(135deg, #ff477e, #ff758c);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
         }
 
-        /* กล่องข้อความโต้ตอบไดนามิก */
-        .dynamic-feedback {
-            font-style: italic;
-            color: #ffafbd;
-            min-height: 30px;
-            margin-top: -15px;
-            margin-bottom: 25px;
-            font-size: 1rem;
-            opacity: 0.9;
-            transition: opacity 0.3s;
+        .chat-bubble.theirs {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-glass);
+            color: var(--text-main);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-input-bar {
+            display: flex;
+            gap: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-glass);
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-glass);
+            border-radius: 25px;
+            color: white;
+            outline: none;
+            font-size: 14px;
+        }
+
+        /* หน้าแกลเลอรีรูปคู่ (Gallery) */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .gallery-item {
+            width: 100%;
+            height: 160px;
+            border-radius: 15px;
+            object-fit: cover;
+            border: 1px solid var(--border-glass);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
         }
     </style>
 </head>
 <body>
 
-    <!-- พื้นหลังดวงดาวระยิบระยับ -->
-    <div class="stars-container" id="starsContainer"></div>
+    <div class="phone-frame">
+        <!-- หน้าล็อกอิน -->
+        <div id="login-screen">
+            <div class="love-planet">💖</div>
+            <h1>Our Love Universe</h1>
+            <p>พื้นที่ความทรงจำและหัวใจของเราสองคน</p>
+            <input type="password" id="passcode-box" class="input-box" placeholder="ใส่รหัสผ่าน (autlerakkan)">
+            <button class="btn-main" onclick="verifyLogin()">เข้าสู่จักรวาลรัก ✨</button>
+            <div id="login-error" class="error-text">รหัสผ่านไม่ถูกต้องจ้า ลองใหม่อีกครั้งนะ ❤️</div>
+        </div>
 
-    <div class="container">
+        <!-- หน้าแอปหลัก -->
+        <div id="app-screen">
+            <header>
+                <h2>🌌 Our Love Universe 👩‍❤️‍👨</h2>
+                <div class="counter-badge" id="love-timer">กำลังคำนวณวันรัก...</div>
+            </header>
 
-        <!-- สเต็ปที่ 1: หน้าต้อนรับเปิดเรื่องราว -->
-        <div id="step-1" class="step-screen active">
-            <div class="icon-pulse">💌</div>
-            <h1>มีจดหมายลับส่งตรงถึงคุณ...</h1>
-            <p>สวัสดีคนพิเศษ... วันนี้ฉันตั้งใจสร้างพื้นที่ตรงนี้ขึ้นมาเป็นพิเศษ เพื่ออยากจะบอกเล่าความรู้สึกในใจที่ซ่อนไว้มานาน อยากชวนคุณมาร่วมเดินทางสำรวจความรู้สึกไปด้วยกัน พร้อมไหมครับ?</p>
-            <div class="btn-container">
-                <button class="choice-btn primary" onclick="nextStep(2)">พร้อมมาก! อยากรู้ว่าคืออะไร 🥰</button>
-                <button class="choice-btn" onclick="nextStep(2)">แอบตื่นเต้น แต่ก็กดเข้าไปดู 😳</button>
+            <!-- แท็บที่ 1: ฟีดเรื่องราว (Feed) -->
+            <div id="tab-feed" class="tab-content active">
+                <div class="post-creator">
+                    <textarea id="post-text-input" class="post-textarea" placeholder="วันนี้มีเรื่องราวอะไรอยากบอกกันบ้างไหมคะ..."></textarea>
+                    <div id="preview-box" style="display:none; margin-bottom:8px;">
+                        <img id="img-preview-tag" style="max-height: 90px; border-radius: 10px;">
+                    </div>
+                    <div class="post-toolbar">
+                        <label style="color: var(--purple-glow); cursor: pointer; font-size: 14px;">
+                            <i class="fa-solid fa-image"></i> แนบรูป <input type="file" id="image-selector" accept="image/*" style="display:none;" onchange="loadPreview(event)">
+                        </label>
+                        <button class="btn-main" style="width: auto; padding: 6px 18px; font-size: 13px;" onclick="createNewPost()">โพสต์เลย 🚀</button>
+                    </div>
+                </div>
+                <div id="feed-container"></div>
             </div>
-        </div>
 
-        <!-- สเต็ปที่ 2: ความประทับใจแรก (เลือกได้หลายมุมมอง) -->
-        <div id="step-2" class="step-screen">
-            <div class="icon-pulse">✨</div>
-            <h1>คุณคิดว่า... อะไรคือสิ่งที่ทำให้เราได้มาใกล้ชิดกัน?</h1>
-            <p>ตั้งแต่ที่เราได้เริ่มคุยกันและทำความรู้จักกันมา ช่วงเวลาไหนที่คุณประทับใจหรือนึกถึงบ่อยที่สุด?</p>
-            <div class="btn-container">
-                <button class="choice-btn" onclick="selectMemory('รอยยิ้มและเสียงหัวเราะที่ทำให้โลกสดใส')">😊 รอยยิ้มและเสียงหัวเราะของคุณ</button>
-                <button class="choice-btn" onclick="selectMemory('บทสนทนาสนุกๆ ที่คุยกันได้ทุกเรื่อง')">💬 บทสนทนาที่คุยกันได้ยาวๆ ไม่มีเบื่อ</button>
-                <button class="choice-btn" onclick="selectMemory('ความใส่ใจเล็กๆ น้อยๆ ที่มีให้กันเสมอ')">🤍 ความใส่ใจและความห่วงใยที่มีให้กัน</button>
-                <button class="choice-btn" onclick="selectMemory('ทุกๆ โมเมนต์เลย เพราะมันพิเศษทั้งหมด')">🌟 ทุกๆ โมเมนต์ เพราะมันพิเศษทั้งหมดเลย</button>
+            <!-- แท็บที่ 2: แชทสด (Live Chat) -->
+            <div id="tab-chat" class="tab-content">
+                <div id="chat-container">
+                    <div class="chat-messages" id="chat-messages-box"></div>
+                    <div class="chat-input-bar">
+                        <input type="text" id="chat-text-input" class="chat-input" placeholder="พิมพ์ข้อความหาที่รัก..." onkeypress="if(event.key === 'Enter') sendChatMessage()">
+                        <button class="btn-main" style="width: 45px; height: 45px; border-radius: 50%; padding:0; display:flex; justify-content:center; align-items:center;" onclick="sendChatMessage()">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
             </div>
-        </div>
 
-        <!-- สเต็ปที่ 3: เช็คความรู้สึก (Interactive Feedback) -->
-        <div id="step-3" class="step-screen">
-            <div class="icon-pulse">💫</div>
-            <h1 id="memory-title">เลือกความทรงจำเรียบร้อย!</h1>
-            <div class="dynamic-feedback" id="memory-feedback">"ทุกเรื่องราวระหว่างเรา... คือสิ่งที่มีค่าสำหรับฉันเสมอ"</div>
-            <p>คุณรู้ไหมว่า ตั้งแต่มีเธอเข้ามาในชีวิต วันธรรมดาๆ ทั่วไปของฉันก็กลายเป็นวันที่พิเศษและเต็มไปด้วยความหมายขึ้นมาทันทีเลย...</p>
-            <div class="btn-container">
-                <button class="choice-btn primary" onclick="nextStep(4)">แล้วตอนนี้... อยากบอกอะไรฉันล่ะ? 🙈</button>
+            <!-- แท็บที่ 3: คลังภาพความทรงจำ (Gallery) -->
+            <div id="tab-gallery" class="tab-content">
+                <h3 style="font-size: 15px; margin-bottom: 12px; color: var(--purple-glow);">📸 อัลบั้มรูปภาพของเรา</h3>
+                <div class="gallery-grid" id="gallery-grid-box"></div>
             </div>
-        </div>
 
-        <!-- สเต็ปที่ 4: คำถามหลัก "ขอเป็นแฟน" สุดอลังการ -->
-        <div id="step-4" class="step-screen">
-            <div class="icon-pulse">❤️‍🔥</div>
-            <h1>Will You Be My Girlfriend?</h1>
-            <p>เดินทางมาถึงคำถามสำคัญที่สุดแล้ว...<br>
-            ไม่อยากเป็นแค่คนแอบชอบอีกต่อไปแล้ว อยากเป็นคนที่ได้ดูแล คอยอยู่ข้างๆ และสร้างรอยยิ้มให้เธอในทุกๆ วัน<br>
-            <strong>"เธอจะยอมมาเป็นแฟนของฉัน... ได้ไหมครับ?"</strong></p>
-            
-            <div class="evusive-wrapper">
-                <button class="btn-yes-final" onclick="sayYes()">ตกลงที่สุด! 🥰💖</button>
-                <button class="btn-no-final" id="btn-no" onmouseover="dodgeButton()" onclick="dodgeButton()">ไม่เอาหรอก 😜</button>
-            </div>
+            <!-- แถบเมนูด้านล่าง (Navigation Tabs) -->
+            <nav class="nav-tabs">
+                <button class="nav-item active" onclick="switchTab('feed', this)">
+                    <i class="fa-solid fa-house-chimney-window"></i>
+                    <span>ฟีด</span>
+                </button>
+                <button class="nav-item" onclick="switchTab('chat', this)">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>แชท</span>
+                </button>
+                <button class="nav-item" onclick="switchTab('gallery', this)">
+                    <i class="fa-solid fa-images"></i>
+                    <span>อัลบั้ม</span>
+                </button>
+            </nav>
         </div>
-
-        <!-- สเต็ปที่ 5: หน้าเฉลิมฉลองความสำเร็จ (Success Screen) -->
-        <div id="step-5" class="step-screen">
-            <div class="icon-pulse">🎉</div>
-            <h1>Yay! เย้ที่สุดในโลกเลย! 🥳✨</h1>
-            <p>ตั้งแต่วินาทีนี้เป็นต้นไป เราเป็นแฟนกันแล้วนะ!<br>ขอบคุณที่มอบโอกาสให้คนแอบชอบคนนี้ได้ดูแลเธอนะ สัญญาว่าจะรักษาความรักครั้งนี้ให้ดีที่สุด และสร้างความทรงจำดีๆ ด้วยกันไปนานๆ เลยครับ 💖👫</p>
-        </div>
-
     </div>
 
-    <script>
-        // สร้างดาวระยิบระยับในพื้นหลังแบบสุ่มอัตโนมัติ
-        const starsContainer = document.getElementById('starsContainer');
-        const starCount = 60;
+    <!-- Firebase Script SDKs -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, updateDoc, doc, increment } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        for (let i = 0; i < starCount; i++) {
-            const star = document.createElement('div');
-            star.classList.add('star');
-            const size = Math.random() * 3 + 1;
-            star.style.width = `${size}px`;
-            star.style.height = `${size}px`;
-            star.style.top = `${Math.random() * 100}%`;
-            star.style.left = `${Math.random() * 100}%`;
-            star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
-            starsContainer.appendChild(star);
-        }
+        const firebaseConfig = {
+          apiKey: "AIzaSyAsGej99xBM5aV6qln0x6ZAbeWW-_c9fIM",
+          authDomain: "our-love-universe-21abf.firebaseapp.com",
+          projectId: "our-love-universe-21abf",
+          storageBucket: "our-love-universe-21abf.firebasestorage.app",
+          messagingSenderId: "993156979198",
+          appId: "1:993156979198:web:f04620f89d731eaf6308af",
+          measurementId: "G-5Z9B44YCZ3"
+        };
 
-        // ฟังก์ชันเปลี่ยนหน้าสเต็ป
-        function nextStep(stepNumber) {
-            document.querySelectorAll('.step-screen').forEach(screen => {
-                screen.classList.remove('active');
-            });
-            document.getElementById(`step-${stepNumber}`).classList.add('active');
-        }
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
 
-        // ฟังก์ชันบันทึกความทรงจำและเปลี่ยนหน้าไปสเต็ป 3 พร้อมปรับข้อความไดนามิก
-        function selectMemory(memoryText) {
-            const feedbackEl = document.getElementById('memory-feedback');
-            feedbackEl.innerHTML = `"${memoryText}" — เลือกได้ดีจัง เป็นสิ่งที่เราประทับใจเหมือนกันเลย ✨`;
-            nextStep(3);
-        }
+        // รหัสผ่านตามที่ขอ
+        const CORRECT_PASS = "autlerakkan";
 
-        // ฟังก์ชันปุ่มปฏิเสธวิ่งหนี (เพิ่มความสนุกสนานและกวนเล็กน้อย)
-        function dodgeButton() {
-            const btnNo = document.getElementById('btn-no');
-            const x = (Math.random() - 0.5) * 220;
-            const y = (Math.random() - 0.5) * 140;
-            btnNo.style.transform = `translate(${x}px, ${y}px)`;
-        }
-
-        // ฟังก์ชันเมื่อกดตอบตกลง (สุดยอดความอลังการด้วยพลุ Confetti)
-        function sayYes() {
-            nextStep(5);
-
-            // ยิงพลุเฉลิมฉลองรอบทิศทางแบบจัดเต็ม 4 วินาที
-            var duration = 4 * 1000;
-            var animationEnd = Date.now() + duration;
-            var defaults = { startVelocity: 35, spread: 360, ticks: 80, zIndex: 1000 };
-
-            function randomInRange(min, max) {
-                return Math.random() * (max - min) + min;
+        window.verifyLogin = function() {
+            const val = document.getElementById('passcode-box').value;
+            if(val === CORRECT_PASS) {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('app-screen').style.display = 'flex';
+                initAppEngine();
+            } else {
+                document.getElementById('login-error').style.display = 'block';
             }
+        }
 
-            var interval = setInterval(function() {
-                var timeLeft = animationEnd - Date.now();
+        let base64ImageString = "";
+        window.loadPreview = function(e) {
+            const file = e.target.files[0];
+            if(file) {
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    base64ImageString = evt.target.result;
+                    document.getElementById('img-preview-tag').src = base64ImageString;
+                    document.getElementById('preview-box').style.display = 'block';
+                }
+                reader.readAsDataURL(file);
+            }
+        }
 
-                if (timeLeft <= 0) {
-                    return clearInterval(interval);
+        // โพสต์ข้อความและรูปภาพ
+        window.createNewPost = async function() {
+            const text = document.getElementById('post-text-input').value;
+            if(!text.trim() && !base64ImageString) return;
+
+            try {
+                await addDoc(collection(db, "posts"), {
+                    text: text,
+                    image: base64ImageString,
+                    likes: 0,
+                    createdAt: new Date()
+                });
+                document.getElementById('post-text-input').value = "";
+                document.getElementById('image-selector').value = "";
+                document.getElementById('img-preview-tag').src = "";
+                document.getElementById('preview-box').style.display = 'none';
+                base64ImageString = "";
+            } catch(err) {
+                console.error(err);
+            }
+        }
+
+        // กดไลก์โพสต์
+        window.likeThisPost = async function(id) {
+            await updateDoc(doc(db, "posts", id), { likes: increment(1) });
+        }
+
+        // ส่งแชทสด
+        window.sendChatMessage = async function() {
+            const input = document.getElementById('chat-text-input');
+            const txt = input.value.trim();
+            if(!txt) return;
+
+            try {
+                await addDoc(collection(db, "chats"), {
+                    message: txt,
+                    createdAt: new Date()
+                });
+                input.value = "";
+            } catch(err) {
+                console.error(err);
+            }
+        }
+
+        // สลับแท็บเมนู
+        window.switchTab = function(tabName, btnElement) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById('tab-' + tabName).classList.add('active');
+            btnElement.classList.add('active');
+        }
+
+        function initAppEngine() {
+            // วันเริ่มต้นคบกันคือวันนี้ (2026-07-25)
+            const startDate = new Date("2026-07-25T00:00:00");
+            setInterval(() => {
+                const now = new Date();
+                const diffTime = Math.abs(now - startDate);
+                const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+                document.getElementById('love-timer').innerText = `❤️ เริ่มต้นความรักวันนี้ - วันที่ ${diffDays + 1} ของเรา`;
+            }, 1000);
+
+            // โหลดข้อมูล Feed แบบ Realtime
+            const postQuery = query(collection(db, "posts"), orderBy("createdAt", "desc"));
+            onSnapshot(postQuery, (snapshot) => {
+                const feedBox = document.getElementById('feed-container');
+                const galleryBox = document.getElementById('gallery-grid-box');
+                feedBox.innerHTML = "";
+                galleryBox.innerHTML = "";
+
+                if(snapshot.empty) {
+                    feedBox.innerHTML = `<p style="text-align:center; color:#aaa; margin-top:20px;">ยังไม่มีเรื่องราว เขียนความทรงจำแรกกันเลย ✨</p>`;
+                    return;
                 }
 
-                var particleCount = 60 * (timeLeft / duration);
-                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
-                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
-            }, 200);
+                snapshot.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    const id = docSnap.id;
+                    
+                    // สร้างการ์ดฟีด
+                    const imgTag = data.image ? `<img src="${data.image}" class="feed-img">` : "";
+                    const card = document.createElement('div');
+                    card.className = "feed-card";
+                    card.innerHTML = `
+                        <div style="font-size:14px; white-space:pre-wrap; word-break:break-word;">${escapeHtml(data.text)}</div>
+                        ${imgTag}
+                        <div class="feed-actions">
+                            <button class="action-btn" onclick="likeThisPost('${id}')">
+                                <i class="fa-solid fa-heart" style="color:var(--pink-glow);"></i> ${data.likes || 0} ถูกใจ
+                            </button>
+                        </div>
+                    `;
+                    feedBox.appendChild(card);
+
+                    // ถ้ามีรูป ดึงเข้า Gallery อัตโนมัติ
+                    if(data.image) {
+                        const gImg = document.createElement('img');
+                        gImg.src = data.image;
+                        gImg.className = "gallery-item";
+                        galleryBox.appendChild(gImg);
+                    }
+                });
+            });
+
+            // โหลดข้อมูล Chat แบบ Realtime
+            const chatQuery = query(collection(db, "chats"), orderBy("createdAt", "asc"));
+            onSnapshot(chatQuery, (snapshot) => {
+                const chatBox = document.getElementById('chat-messages-box');
+                chatBox.innerHTML = "";
+                
+                snapshot.forEach((docSnap) => {
+                    const chat = docSnap.data();
+                    const bubble = document.createElement('div');
+                    // สลับฝั่งสีสวยๆ (ตัวอย่างจำลองให้ข้อความดูสมดุล)
+                    bubble.className = "chat-bubble theirs";
+                    bubble.innerText = chat.message;
+                    chatBox.appendChild(bubble);
+                });
+                chatBox.scrollTop = chatBox.scrollHeight;
+            });
+        }
+
+        function escapeHtml(text) {
+            if(!text) return "";
+            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
         }
     </script>
 </body>
 </html>
-
